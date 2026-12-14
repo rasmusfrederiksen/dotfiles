@@ -1,56 +1,218 @@
+"$schema" = 'https://starship.rs/config-schema.json'
 add_newline = false
-# A minimal left prompt
-format = """$directory$character"""
-palette = "catppuccin_mocha"
-# move the rest of the prompt to the right
-right_format = """$all"""
-command_timeout = 1000
 
-[character]
-vicmd_symbol = "[N] >>>"
-success_symbol = '[\[➜\]](bold green)'
+# format = """
+# [](red)\
+# $os\
+# $username\
+# [](bg:peach fg:red)\
+# $directory\
+# [](bg:yellow fg:peach)\
+# $git_branch\
+# $git_status\
+# [](fg:yellow bg:green)\
+# $c\
+# $rust\
+# $golang\
+# $nodejs\
+# $php\
+# $java\
+# $kotlin\
+# $haskell\
+# $python\
+# [](fg:green bg:sapphire)\
+# $conda\
+# [](fg:sapphire bg:lavender)\
+# $time\
+# [ ](fg:lavender)\
+# $cmd_duration\
+# $line_break\
+# $character"""
 
-[directory.substitutions]
-'~/tests/starship-custom' = 'work-project'
+# format = """
+# [](red)\
+# $os\
+# $directory\
+# [](fg:red bg:peach)\
+# $git_branch\
+# $git_status\
+# [](fg:peach bg:sapphire)\
+# $conda\
+# [ ](fg:sapphire)"""
+
+format = """
+$os\
+$directory\
+$git_branch\
+$git_status\
+$conda\
+$character"""
+
+palette = 'catppuccin_frappe'
+
+# [os]
+# disabled = false
+# style = "bg:red fg:crust"
+
+[os]
+disabled = false
+style = "fg:red"
+
+[os.symbols]
+Windows = ""
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = "󰀵"
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+AOSC = ""
+Arch = "󰣇"
+Artix = "󰣇"
+CentOS = ""
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
+
+# [username]
+# show_always = true
+# style_user = "bg:red fg:crust"
+# style_root = "bg:red fg:crust"
+# format = '[ $user]($style)'
+
+[username]
+show_always = true
+style_user = "fg:red"
+style_root = "fg:red"
+format = '[ $user]($style)'
+
+# [directory]
+# style = "bg:red fg:crust"
+# format = "[ $path ]($style)"
+# truncation_length = 2
+# truncate_to_repo = true      # if in a git repo, truncate to repo root
+# truncation_symbol = ""     # prefix when truncated, default is "…/"
+
+[directory]
+style = "fg:red"
+format = "[ $path ]($style)"
+truncation_length = 2
+truncate_to_repo = true      # if in a git repo, truncate to repo root
+truncation_symbol = ""     # prefix when truncated, default is "…/"
+
+# [directory.substitutions]
+# "Documents" = "󰈙 "
+# "Downloads" = " "
+# "Music" = "󰝚 "
+# "Pictures" = " "
+# "Developer" = "󰲋 "
+# "Code" = "󰲋 Code "
+
+# [git_branch]
+# symbol = ""
+# style = "bg:peach fg:crust"
+# format = '[[ $symbol $branch ](bg:peach fg:crust)]($style)'
+# truncation_length = 20
+# truncation_symbol = "…"
 
 [git_branch]
-format =  '[$symbol$branch(:$remote_branch)]($style)'
+symbol = ""
+style = "fg:peach"
+format = '[[ $symbol $branch ](fg:peach)]($style)'
+truncation_length = 20
+truncation_symbol = "…"
 
-[git_commit]
-disabled = false
-only_detached = false
-tag_disabled = false
-tag_symbol = '󰓻 '
-tag_max_candidates = 100
-style = '#9c469d'
-format = '[\($tag\)]($style) '
+# [git_status]
+# style = "bg:peach fg:crust"
+# format = '[[($all_status$ahead_behind )](bg:peach fg:crust)]($style)'
+
+[git_status]
+style = "fg:peach"
+format = '[[($all_status$ahead_behind )](fg:peach)]($style)'
 
 [nodejs]
-disabled = true
+symbol = ""
+style = "fg:green"
+format = '[[ $symbol( $version) ](fg:green)]($style)'
 
-[php]
-disabled = true
+[c]
+symbol = " "
+style = "fg:green"
+format = '[[ $symbol( $version) ](fg:green)]($style)'
 
-[aws]
-format = '[$symbol(profile: "$profile" )(\(region: $region\) )]($style)'
-disabled = false
-style = 'bold blue'
-symbol = " "
+[rust]
+symbol = ""
+style = "fg:green"
+format = '[[ $symbol( $version) ](fg:green)]($style)'
 
 [golang]
-format = '[ ](bold cyan)'
+symbol = ""
+style = "fg:green"
+format = '[[ $symbol( $version) ](fg:green)]($style)'
 
-[kubernetes]
-symbol = '☸ '
-disabled = true
-detect_files = ['Dockerfile']
-format = '[$symbol$context( \($namespace\))]($style) '
-contexts = [
-  { context_pattern = "arn:aws:eks:us-west-2:577926974532:cluster/zd-pvc-omer", style = "green", context_alias = "omerxx", symbol = " " },
-]
+[php]
+symbol = ""
+style = "fg:green"
+format = '[[ $symbol( $version) ](fg:green)]($style)'
+
+[java]
+symbol = " "
+style = "fg:green"
+format = '[[ $symbol( $version) ](fg:green)]($style)'
+
+[kotlin]
+symbol = ""
+style = "fg:green"
+format = '[[ $symbol( $version) ](fg:green)]($style)'
+
+[haskell]
+symbol = ""
+style = "fg:green"
+format = '[[ $symbol( $version) ](fg:green)]($style)'
+
+[python]
+symbol = ""
+style = "fg:green"
+format = '[[ $symbol( $version)(\(#$virtualenv\)) ](fg:green)]($style)'
 
 [docker_context]
+symbol = ""
+style = "fg:sapphire"
+format = '[[ $symbol( $context) ](fg:sapphire)]($style)'
+
+[conda]
+symbol = " 󱁉 "
+style = "fg:sapphire"
+format = '[$symbol$environment ]($style)'
+ignore_base = false
+
+[time]
 disabled = true
+time_format = "%R"
+style = "fg:lavender"
+format = '[[  $time ](fg:lavender)]($style)'
+
+[line_break]
+disabled = true
+
+[character]
+disabled = false
+success_symbol = '[]()'
+error_symbol = '[!](bold fg:red)'
+
+[cmd_duration]
+show_milliseconds = true
+format = " in $duration "
+style = "fg:lavender"
+disabled = true
+show_notifications = true
+min_time_to_notify = 45000
 
 [palettes.catppuccin_mocha]
 rosewater = "#f5e0dc"
@@ -79,3 +241,126 @@ surface0 = "#313244"
 base = "#1e1e2e"
 mantle = "#181825"
 crust = "#11111b"
+
+[palettes.catppuccin_frappe]
+rosewater = "#f2d5cf"
+flamingo = "#eebebe"
+pink = "#f4b8e4"
+mauve = "#ca9ee6"
+red = "#e78284"
+maroon = "#ea999c"
+peach = "#ef9f76"
+yellow = "#e5c890"
+green = "#a6d189"
+teal = "#81c8be"
+sky = "#99d1db"
+sapphire = "#85c1dc"
+blue = "#8caaee"
+lavender = "#babbf1"
+text = "#c6d0f5"
+subtext1 = "#b5bfe2"
+subtext0 = "#a5adce"
+overlay2 = "#949cbb"
+overlay1 = "#838ba7"
+overlay0 = "#737994"
+surface2 = "#626880"
+surface1 = "#51576d"
+surface0 = "#414559"
+base = "#303446"
+mantle = "#292c3c"
+crust = "#232634"
+
+[palettes.catppuccin_latte]
+rosewater = "#dc8a78"
+flamingo = "#dd7878"
+pink = "#ea76cb"
+mauve = "#8839ef"
+red = "#d20f39"
+maroon = "#e64553"
+peach = "#fe640b"
+yellow = "#df8e1d"
+green = "#40a02b"
+teal = "#179299"
+sky = "#04a5e5"
+sapphire = "#209fb5"
+blue = "#1e66f5"
+lavender = "#7287fd"
+text = "#4c4f69"
+subtext1 = "#5c5f77"
+subtext0 = "#6c6f85"
+overlay2 = "#7c7f93"
+overlay1 = "#8c8fa1"
+overlay0 = "#9ca0b0"
+surface2 = "#acb0be"
+surface1 = "#bcc0cc"
+surface0 = "#ccd0da"
+base = "#eff1f5"
+mantle = "#e6e9ef"
+crust = "#dce0e8"
+
+[palettes.catppuccin_macchiato]
+rosewater = "#f4dbd6"
+flamingo = "#f0c6c6"
+pink = "#f5bde6"
+mauve = "#c6a0f6"
+red = "#ed8796"
+maroon = "#ee99a0"
+peach = "#f5a97f"
+yellow = "#eed49f"
+green = "#a6da95"
+teal = "#8bd5ca"
+sky = "#91d7e3"
+sapphire = "#7dc4e4"
+blue = "#8aadf4"
+lavender = "#b7bdf8"
+text = "#cad3f5"
+subtext1 = "#b8c0e0"
+subtext0 = "#a5adcb"
+overlay2 = "#939ab7"
+overlay1 = "#8087a2"
+overlay0 = "#6e738d"
+surface2 = "#5b6078"
+surface1 = "#494d64"
+surface0 = "#363a4f"
+base = "#24273a"
+mantle = "#1e2030"
+crust = "#181926"
+
+[palettes.neutral]
+rosewater = "#f4dbd6"
+flamingo = "#f0c6c6"
+pink = "#f5bde6"
+mauve = "#c6a0f6"
+red = "#201c1b"
+maroon = "#ee99a0"
+peach = "#342f2d"
+yellow = "#eed49f"
+green = "#a6da95"
+teal = "#8bd5ca"
+sky = "#91d7e3"
+sapphire = "#201c1b"
+blue = "#8aadf4"
+lavender = "#b7bdf8"
+text = "#cad3f5"
+subtext1 = "#b8c0e0"
+subtext0 = "#a5adcb"
+overlay2 = "#939ab7"
+overlay1 = "#8087a2"
+overlay0 = "#6e738d"
+surface2 = "#5b6078"
+surface1 = "#494d64"
+surface0 = "#363a4f"
+base = "#24273a"
+mantle = "#1e2030"
+crust = "#181926"
+color50  = "#f7f4f4"
+color100 = "#ebe7e5"
+color200 = "#d9d3d1"
+color300 = "#bdb5b3"
+color400 = "#99908d"
+color500 = "#786f6c"
+color600 = "#615956"
+color700 = "#4a4341"
+color800 = "#342f2d"
+color900 = "#201c1b"
+color950 = "#0d0a0a"

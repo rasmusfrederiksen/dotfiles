@@ -1,0 +1,9 @@
+\.git
+\.gitignore
+\.DS_Store
+\.stow-local-ignore
+
+^/\.config/1Password
+^/\.config/raycast/extensions
+^/\.config/raycast/node-compile-cache
+
