@@ -1,0 +1,4 @@
+include "cmc-16"
+color-link diff-added "#99ff99"
+color-link diff-modified "#ff9933"
+color-link diff-deleted "#ff6633"

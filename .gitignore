@@ -1,5 +1,48 @@
+# Ignore everything by default
+*
 
-/.config/raycast/
+# Allow traversal of directories
+!*/
 
-/.npmrc
-/opencode/service.json
+# Bat
+!/bat/config
+
+# Conda config
+!/.config/conda/condarc
+
+# Direnv
+!/.config/direnv/direnv.toml
+!/.config/direnv/direnvrc
+
+# Git configuration
+!/.gitignore
+!/README.md
+
+# GitHub CLI
+!/gh/config.yml
+
+# Lazygit
+!/lazygit/config.yml
+!/lazygit/themes/**
+
+# Micro
+!/micro/settings.json
+!/micro/bindings.json
+!/micro/colorschemes/*.micro
+!/micro/syntax/*.yaml
+
+# OpenCode
+!/opencode/opencode.json
+!/opencode/opencode.jsonc
+
+# Shell
+!/.zshrc
+!/.zprofile
+
+# Starship
+!/starship.toml
+
+# Yazi
+!/yazi/yazi.toml
+!/yazi/keymap.toml
+!/yazi/theme.toml
